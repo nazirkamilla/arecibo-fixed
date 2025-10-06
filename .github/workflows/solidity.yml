@@ -32,11 +32,11 @@ jobs:
   solidity-compat:
     runs-on: buildjet-16vcpu-ubuntu-2204
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: argumentcomputer/ci-workflows
       - uses: ./.github/actions/ci-env
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
       - uses: taiki-e/install-action@nextest
       - uses: Swatinem/rust-cache@v2
@@ -46,7 +46,7 @@ jobs:
           cargo nextest run -E 'test(test_solidity_compatibility)' --release --run-ignored all --nocapture > test-output
         working-directory: ${{ github.workspace }}
       - name: Check out `solidity-verifier` for tests
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: argumentcomputer/solidity-verifier
           path: solidity-verifier
