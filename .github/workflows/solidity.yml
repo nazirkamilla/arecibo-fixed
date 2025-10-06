@@ -158,7 +158,7 @@ jobs:
             debt
             automated issue
       # Update existing issue in `solidity-verifier` or create new one
-      - uses: peter-evans/create-issue-from-file@v5
+      - uses: peter-evans/create-issue-from-file@v6
         if: steps.solidity-test.outcome != 'success' && (github.event_name != 'pull_request' || github.event.action == 'enqueued')
         with:
           token: ${{ secrets.REPO_TOKEN }}
